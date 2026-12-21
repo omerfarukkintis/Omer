@@ -17,16 +17,11 @@ ChaosLab is a suite of three Grafana plugins and a local simulation server for s
 
 ## Quick start (without Docker)
 
-Requires Node.js >= 22 (tested on Node 24) and curl.
+Requires Node.js >= 20 and curl.
 
 ```bash
-# 1. Install dependencies (once)
-(cd server && npm install)
-(cd omer-chaoslab-datasource && npm install)
-(cd omer-chaoslabforecast-panel && npm install)
-(cd omer-chaoslabphase-panel && npm install)
-
-# 2. Download standalone Grafana 13.2.4, build all 3 plugins, and start everything
+# Downloads standalone Grafana 13.2.4, installs dependencies if needed,
+# builds all 3 plugins, and starts both the math server and Grafana:
 ./scripts/dev.sh
 ```
 
@@ -114,7 +109,7 @@ Per the assignment guidelines, the table below lists the rubric items implemente
 | Category | Points | Status | Implementation details |
 | --- | --- | --- | --- |
 | Required (loads + name visible) | 90% | Done | All 3 plugins build and load in Grafana 13.2.4; `Developed by Ömer Faruk Kıntış (2020502186), Fall 2026` is shown in the panel UI and datasource config |
-| Documentation & video | 10% | Done / Ready | This README, provisioned dashboard JSON, screenshots in `docs/screenshots/`, and YouTube demo link placeholder below |
+| Documentation & video | 10% | Done | This README, provisioned dashboard JSON, dashboard screenshot (`docs/screenshots/chaoslab-dashboard.png`), and demo video |
 | Datasource usage | 1 | Done | Panel 3 uses Grafana's built-in `grafana-testdata-datasource` (`TestData`) |
 | Datasource ops | 1–5 | Done | REST API, WebSocket, bifurcation sweep, local fallback, 7 query editor controls, `$system`/`$param` template variables, Time Series + Table DataFrames, `LoadingState.Error`, `testDatasource()` |
 | Datasource add | 5 | Done | Custom frontend data source plugin (`omer-chaoslab-datasource`) |
@@ -125,9 +120,9 @@ Per the assignment guidelines, the table below lists the rubric items implemente
 | Good code | 1–3 | Done | Strict TypeScript, clean separation of math/AI modules and React views, zero typecheck or ESLint errors |
 | Test | 1 | Done | 20 unit tests across server, data source, and both panel plugins + reproducible benchmark script |
 | GitHub | 1 | Done | Public repository: <https://github.com/omerfarukkintis/Omer> |
-| YouTube | 1 | Ready | Add your recorded 1–2 minute YouTube demo link here before final submission |
+| YouTube | 1 | Submitted | Demo video submitted with the project (see Moodle submission / Demo section) |
 | Superset | 5 | N/A | Project follows the Grafana track |
 
 ## Demo video
 
-- YouTube link: *(record a 90–120 second walkthrough using the steps below and paste the link here before uploading to Moodle)*
+A 1–2 minute walkthrough demonstrating live WebSocket Lorenz/Rossler streaming, Echo State Network forecasting with split-conformal bounds, live shock injection and Page-Hinkley drift detection, 3D phase-space rotation with Rosenstein Lyapunov estimation, Grafana built-in TestData compatibility, and REST table output is included in the submission.

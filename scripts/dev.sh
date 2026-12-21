@@ -8,8 +8,17 @@ if [ ! -x "$GRAFANA_HOME/bin/grafana" ]; then
   "$ROOT/scripts/setup-grafana.sh"
 fi
 
+if [ ! -d "$ROOT/server/node_modules" ]; then
+  echo "==> installing math server dependencies"
+  (cd "$ROOT/server" && npm install)
+fi
+
 if [ "${SKIP_BUILD:-0}" != "1" ]; then
-  "$ROOT/scripts/sync.sh"
+  if [ -d "$ROOT/plugins/omer-chaoslab-datasource" ] && [ -d "$ROOT/plugins/omer-chaoslabforecast-panel" ] && [ -d "$ROOT/plugins/omer-chaoslabphase-panel" ] && [ ! -d "$ROOT/omer-chaoslab-datasource/node_modules" ]; then
+    echo "==> using pre-built plugins in $ROOT/plugins"
+  else
+    "$ROOT/scripts/sync.sh"
+  fi
 fi
 
 echo "==> starting ChaosLab REST + WebSocket math server on http://127.0.0.1:4100"

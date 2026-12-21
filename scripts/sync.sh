@@ -5,6 +5,10 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PLUGINS="$ROOT/plugins"
 
 for pkg in omer-chaoslab-datasource omer-chaoslabforecast-panel omer-chaoslabphase-panel; do
+  if [ ! -d "$ROOT/$pkg/node_modules" ]; then
+    echo "==> installing dependencies for $pkg"
+    (cd "$ROOT/$pkg" && npm install)
+  fi
   echo "==> building $pkg"
   (cd "$ROOT/$pkg" && npm run build >/dev/null)
 done

@@ -1,0 +1,29 @@
+services:
+  math-server:
+    image: node:24-alpine
+    working_dir: /app/server
+    volumes:
+      - ./server:/app/server
+    command: sh -c "npm install --omit=dev && node math-server.mjs"
+    environment:
+      - CHAOSLAB_HOST=0.0.0.0
+      - CHAOSLAB_PORT=4100
+    ports:
+      - "4100:4100"
+
+  grafana:
+    image: grafana/grafana-oss:13.2.4
+    depends_on:
+      - math-server
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_DEFAULT_APP_MODE=development
+      - GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=omer-chaoslab-datasource,omer-chaoslabforecast-panel,omer-chaoslabphase-panel
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - CHAOSLAB_DASHBOARDS=/etc/grafana/dashboards
+    volumes:
+      - ./plugins:/var/lib/grafana/plugins
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/etc/grafana/dashboards

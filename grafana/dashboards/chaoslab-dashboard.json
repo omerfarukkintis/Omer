@@ -1,0 +1,192 @@
+{
+  "uid": "chaoslab-main",
+  "title": "ChaosLab — Dynamical Systems & Reservoir AI",
+  "tags": ["chaoslab", "math", "esn", "websocket", "mis233"],
+  "timezone": "browser",
+  "schemaVersion": 40,
+  "version": 1,
+  "refresh": "",
+  "editable": true,
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "system",
+        "label": "Dynamical System",
+        "type": "custom",
+        "query": "lorenz,rossler,duffing,logistic",
+        "current": {
+          "selected": true,
+          "text": "lorenz",
+          "value": "lorenz"
+        },
+        "options": [
+          { "selected": true, "text": "lorenz", "value": "lorenz" },
+          { "selected": false, "text": "rossler", "value": "rossler" },
+          { "selected": false, "text": "duffing", "value": "duffing" },
+          { "selected": false, "text": "logistic", "value": "logistic" }
+        ],
+        "hide": 0
+      },
+      {
+        "name": "param",
+        "label": "Control Param",
+        "type": "custom",
+        "query": "auto,28,24,35,5.7,0.4,3.9",
+        "current": {
+          "selected": true,
+          "text": "auto",
+          "value": "auto"
+        },
+        "options": [
+          { "selected": true, "text": "auto", "value": "auto" },
+          { "selected": false, "text": "28", "value": "28" },
+          { "selected": false, "text": "24", "value": "24" },
+          { "selected": false, "text": "35", "value": "35" },
+          { "selected": false, "text": "5.7", "value": "5.7" },
+          { "selected": false, "text": "0.4", "value": "0.4" },
+          { "selected": false, "text": "3.9", "value": "3.9" }
+        ],
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "omer-chaoslabforecast-panel",
+      "title": "Live WebSocket Stream — Echo State Network Forecast & Drift",
+      "gridPos": { "h": 11, "w": 15, "x": 0, "y": 0 },
+      "datasource": {
+        "type": "omer-chaoslab-datasource",
+        "uid": "chaoslab-ds"
+      },
+      "options": {
+        "reservoirSize": 32,
+        "spectralRadius": 0.92,
+        "leakRate": 0.38,
+        "ridgeLambda": 0.001,
+        "forecastHorizon": 20,
+        "conformalConfidence": 0.9,
+        "driftSensitivity": 3.2,
+        "showArBaseline": true,
+        "showConformalBand": true,
+        "accentTheme": "ocean",
+        "authorCredit": "Developed by Omer Kintis, Fall 2026"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "mode": "websocket",
+          "system": "$system",
+          "param": "$param",
+          "noise": 0.05,
+          "points": 220,
+          "intervalMs": 180,
+          "format": "timeseries",
+          "autoShift": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "omer-chaoslabphase-panel",
+      "title": "3D Strange Attractor & Rosenstein Lyapunov Estimator",
+      "gridPos": { "h": 11, "w": 9, "x": 15, "y": 0 },
+      "datasource": {
+        "type": "omer-chaoslab-datasource",
+        "uid": "chaoslab-ds"
+      },
+      "options": {
+        "embeddingMode": "auto",
+        "manualLag": 0,
+        "colorBy": "speed",
+        "trailPoints": 260,
+        "autoRotate": true,
+        "showDivergenceCurve": true,
+        "authorCredit": "Developed by Omer Kintis, Fall 2026"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "mode": "websocket",
+          "system": "$system",
+          "param": "$param",
+          "noise": 0.03,
+          "points": 260,
+          "intervalMs": 180,
+          "format": "timeseries",
+          "autoShift": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "omer-chaoslabforecast-panel",
+      "title": "Existing Datasource Check — ESN on Built-in Grafana TestData",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 11 },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "testdata-ds"
+      },
+      "options": {
+        "reservoirSize": 28,
+        "spectralRadius": 0.88,
+        "leakRate": 0.4,
+        "ridgeLambda": 0.002,
+        "forecastHorizon": 16,
+        "conformalConfidence": 0.9,
+        "driftSensitivity": 3.0,
+        "showArBaseline": true,
+        "showConformalBand": true,
+        "accentTheme": "emerald",
+        "authorCredit": "Developed by Omer Kintis, Fall 2026"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "random_walk",
+          "alias": "TestData Random Walk",
+          "seriesCount": 1,
+          "spread": 1.2,
+          "startValue": 12
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "REST API Table Output — Dynamical State Telemetry",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 11 },
+      "datasource": {
+        "type": "omer-chaoslab-datasource",
+        "uid": "chaoslab-ds"
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Step"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "mode": "rest",
+          "system": "$system",
+          "param": "$param",
+          "noise": 0.05,
+          "points": 80,
+          "intervalMs": 200,
+          "format": "table",
+          "autoShift": true
+        }
+      ]
+    }
+  ]
+}

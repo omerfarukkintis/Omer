@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-submission/
 plugins/
 .grafana-dl/
 grafana/data/
@@ -7,4 +8,5 @@ grafana/logs/
 coverage/
 .DS_Store
 *.log
+*.zip
 .eslintcache

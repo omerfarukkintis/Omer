@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "ChaosLab Math Stream",
+  "id": "omer-chaoslab-datasource",
+  "metrics": true,
+  "streaming": true,
+  "backend": false,
+  "info": {
+    "description": "Streams and queries nonlinear dynamical systems (Lorenz, Rossler, Duffing, Logistic) over WebSocket and REST.",
+    "author": {
+      "name": "Omer Kintis"
+    },
+    "keywords": ["math", "dynamical-systems", "chaos", "websocket", "datasource"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

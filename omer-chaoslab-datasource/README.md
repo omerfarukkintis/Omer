@@ -2,7 +2,7 @@
 
 Grafana data source plugin (`omer-chaoslab-datasource`) that streams and queries nonlinear dynamical systems (Lorenz attractor, Rossler attractor, driven Duffing oscillator, and Logistic map) over WebSocket and REST, with an optional in-browser RK4 fallback.
 
-Developed by Omer Kintis, Fall 2026 (MIS 233.01, Bogazici University).
+Developed by Ömer Faruk Kıntış (2020502186), Fall 2026 (MIS 233.01, Bogazici University).
 
 ## Modes
 

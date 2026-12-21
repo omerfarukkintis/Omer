@@ -10,7 +10,7 @@
     "lint": "eslint --cache .",
     "lint:fix": "npm run lint -- --fix && prettier --write --list-different ."
   },
-  "author": "Omer Kintis",
+  "author": "Ömer Faruk Kıntış",
   "license": "Apache-2.0",
   "devDependencies": {
     "@grafana/eslint-config": "^10.0.2",

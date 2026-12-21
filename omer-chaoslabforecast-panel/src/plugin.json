@@ -7,7 +7,7 @@
     "keywords": ["panel", "ai", "forecast", "echo-state-network", "chaos", "drift"],
     "description": "Client-side Echo State Network (reservoir computing) forecasting, conformal prediction intervals, and Page-Hinkley drift detection on Grafana series.",
     "author": {
-      "name": "Omer Kintis"
+      "name": "Ömer Faruk Kıntış"
     },
     "logos": {
       "small": "img/logo.svg",

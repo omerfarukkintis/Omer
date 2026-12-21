@@ -9,7 +9,7 @@
   "info": {
     "description": "Streams and queries nonlinear dynamical systems (Lorenz, Rossler, Duffing, Logistic) over WebSocket and REST.",
     "author": {
-      "name": "Omer Kintis"
+      "name": "Ömer Faruk Kıntış"
     },
     "keywords": ["math", "dynamical-systems", "chaos", "websocket", "datasource"],
     "logos": {

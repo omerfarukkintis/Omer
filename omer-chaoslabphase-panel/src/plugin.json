@@ -7,7 +7,7 @@
     "keywords": ["panel", "phase-space", "takens", "lyapunov", "chaos", "3d"],
     "description": "Interactive 3D phase portrait, Takens delay-coordinate embedding, and Rosenstein largest Lyapunov exponent estimator.",
     "author": {
-      "name": "Omer Kintis"
+      "name": "Ömer Faruk Kıntış"
     },
     "logos": {
       "small": "img/logo.svg",

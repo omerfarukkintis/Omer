@@ -60,7 +60,7 @@ export function ConfigEditor({ options, onOptionsChange }: Props) {
       </InlineField>
 
       <div style={{ marginTop: 12, fontSize: 12, opacity: 0.72 }}>
-        ChaosLab Math Stream Data Source — Developed by Omer Kintis, Fall 2026
+        ChaosLab Math Stream Data Source — Developed by Ömer Faruk Kıntış (2020502186), Fall 2026
       </div>
     </div>
   );

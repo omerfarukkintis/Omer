@@ -49,7 +49,7 @@ describe('ForecastPanel component', () => {
       />
     );
 
-    expect(screen.getByText(/Developed by Omer Kintis/i)).toBeInTheDocument();
+    expect(screen.getByText(/Developed by Ömer Faruk Kıntış/i)).toBeInTheDocument();
     expect(screen.getByText(/ESN RMSE:/i)).toBeInTheDocument();
     expect(screen.getByText(/Test Sine Signal/i)).toBeInTheDocument();
   });

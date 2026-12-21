@@ -38,7 +38,7 @@ describe('PhasePanel component', () => {
       />
     );
 
-    expect(screen.getByText(/Developed by Omer Kintis/i)).toBeInTheDocument();
+    expect(screen.getByText(/Developed by Ömer Faruk Kıntış/i)).toBeInTheDocument();
     expect(screen.getByText(/3D PHASE/i)).toBeInTheDocument();
     expect(screen.getByText(/Oscillator/i)).toBeInTheDocument();
   });

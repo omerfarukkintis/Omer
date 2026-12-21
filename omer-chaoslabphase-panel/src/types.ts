@@ -18,5 +18,5 @@ export const DEFAULT_PHASE_OPTIONS: PhasePanelOptions = {
   trailPoints: 260,
   autoRotate: true,
   showDivergenceCurve: true,
-  authorCredit: 'Developed by Omer Kintis, Fall 2026',
+  authorCredit: 'Developed by Ömer Faruk Kıntış (2020502186), Fall 2026',
 };

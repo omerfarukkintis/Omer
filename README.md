@@ -1,7 +1,7 @@
 # ChaosLab — Dynamical Systems & Reservoir AI for Grafana
 
 MIS 233.01 Advanced Web Development Final Project, Bogazici University (Fall 2026)  
-Author: **Omer Kintis**
+Author: **Ömer Faruk Kıntış** (Student ID: `2020502186`)
 
 ChaosLab is a suite of three Grafana plugins and a local simulation server for studying nonlinear dynamical systems inside Grafana. A custom data source streams chaotic ODEs and maps over WebSockets (and serves batch trajectories and bifurcation sweeps over REST), while two custom panels run client-side reservoir computing, split-conformal uncertainty estimation, residual drift detection, and 3D phase-space reconstruction directly on the DataFrames Grafana provides.
 
@@ -51,7 +51,7 @@ The provisioned dashboard (`ChaosLab — Dynamical Systems & Reservoir AI`) demo
 3. **Existing Datasource Check — ESN on Built-in Grafana TestData** (`omer-chaoslabforecast-panel` + `grafana-testdata-datasource`): feeds Grafana's built-in `TestData` Random Walk series into the same AI panel to verify compatibility with existing Grafana data sources.
 4. **REST API Table Output — Dynamical State Telemetry** (Grafana built-in `Table` panel + `ChaosLab Math Stream` in REST Table mode): fetches structured tabular state output (`Step`, `Time`, `System`, parameter, `x`, `y`, `z`, `Speed`, `Energy`, `Shock`).
 
-Every custom panel clearly displays `Developed by Omer Kintis, Fall 2026` in its footer (configurable in panel options).
+Every custom panel clearly displays `Developed by Ömer Faruk Kıntış (2020502186), Fall 2026` in its footer (configurable in panel options).
 
 ## Client-side AI method & empirical benchmark
 
@@ -110,7 +110,7 @@ Per the assignment guidelines, the table below lists the rubric items implemente
 
 | Category | Points | Status | Implementation details |
 | --- | --- | --- | --- |
-| Required (loads + name visible) | 90% | Done | All 3 plugins build and load in Grafana 13.2.4; `Developed by Omer Kintis, Fall 2026` is shown in the panel UI and datasource config |
+| Required (loads + name visible) | 90% | Done | All 3 plugins build and load in Grafana 13.2.4; `Developed by Ömer Faruk Kıntış (2020502186), Fall 2026` is shown in the panel UI and datasource config |
 | Documentation & video | 10% | Done / Ready | This README, provisioned dashboard JSON, screenshots in `docs/screenshots/`, and YouTube demo link placeholder below |
 | Datasource usage | 1 | Done | Panel 3 uses Grafana's built-in `grafana-testdata-datasource` (`TestData`) |
 | Datasource ops | 1–5 | Done | REST API, WebSocket, bifurcation sweep, local fallback, 7 query editor controls, `$system`/`$param` template variables, Time Series + Table DataFrames, `LoadingState.Error`, `testDatasource()` |

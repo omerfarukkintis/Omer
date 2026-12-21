@@ -25,5 +25,5 @@ export const DEFAULT_FORECAST_OPTIONS: ForecastPanelOptions = {
   showArBaseline: true,
   showConformalBand: true,
   accentTheme: 'ocean',
-  authorCredit: 'Developed by Omer Kintis, Fall 2026',
+  authorCredit: 'Developed by Ömer Faruk Kıntış (2020502186), Fall 2026',
 };

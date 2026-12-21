@@ -87,15 +87,15 @@ export function trajectoryToDataFrame(
       meta,
       fields: [
         { name: 'Step', type: FieldType.number, values: res.points.map((p) => p.step) },
-        { name: 'Time', type: FieldType.time, values: res.points.map((p) => p.ts) },
         { name: 'System', type: FieldType.string, values: res.points.map((p) => p.system) },
-        { name: res.paramName, type: FieldType.number, values: res.points.map((p) => p.param) },
         { name: 'x', type: FieldType.number, values: res.points.map((p) => p.x) },
         { name: 'y', type: FieldType.number, values: res.points.map((p) => p.y) },
         { name: 'z', type: FieldType.number, values: res.points.map((p) => p.z) },
         { name: 'Speed', type: FieldType.number, values: res.points.map((p) => p.speed) },
         { name: 'Energy', type: FieldType.number, values: res.points.map((p) => p.energy) },
         { name: 'Shock', type: FieldType.boolean, values: res.points.map((p) => p.shocked) },
+        { name: res.paramName, type: FieldType.number, values: res.points.map((p) => p.param) },
+        { name: 'Time', type: FieldType.time, values: res.points.map((p) => p.ts) },
       ],
     });
   }

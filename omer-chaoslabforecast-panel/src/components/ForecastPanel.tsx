@@ -190,7 +190,8 @@ export const ForecastPanel: React.FC<Props> = ({ options, data, width, height })
 
   const isStreaming = data.state === LoadingState.Streaming;
   const hasError = data.state === LoadingState.Error;
-  const isCompact = width < 480 || height < 280;
+  const isCompact = width < 420 || height < 260;
+  const isMedium = width < 760;
 
   const handleInjectShock = async () => {
     if (!activeSeries.httpUrl) {
@@ -252,9 +253,9 @@ export const ForecastPanel: React.FC<Props> = ({ options, data, width, height })
     URL.revokeObjectURL(url);
   };
 
-  const headerH = isCompact ? 34 : 38;
-  const footerH = isCompact ? 42 : 48;
-  const drawerH = selectedDrift ? 34 : 0;
+  const headerH = isCompact ? 32 : 36;
+  const footerH = isMedium ? 44 : 38;
+  const drawerH = selectedDrift ? 32 : 0;
   const chartW = Math.max(160, width - 16);
   const chartH = Math.max(100, height - headerH - footerH - drawerH - 12);
 
@@ -511,7 +512,7 @@ export const ForecastPanel: React.FC<Props> = ({ options, data, width, height })
               aria-label="Target field"
               value={activeSeries.activeField}
               onChange={(e) => setSelectedField(e.target.value)}
-              style={{ ...btnStyle, padding: '2px 5px' }}
+              style={{ ...btnStyle, width: 'auto', maxWidth: 82, padding: '2px 6px' }}
             >
               {activeSeries.numericFields.map((name) => (
                 <option key={name} value={name}>
@@ -613,8 +614,9 @@ export const ForecastPanel: React.FC<Props> = ({ options, data, width, height })
                 strokeDasharray="4 3"
               />
               <text
-                x={xScale(obsLen - 1) + 4}
+                x={pad.left + plotW - 2}
                 y={pad.top + 10}
+                textAnchor="end"
                 fontSize={9}
                 fill={mutedText}
               >
@@ -709,9 +711,6 @@ export const ForecastPanel: React.FC<Props> = ({ options, data, width, height })
               <text x={pad.left} y={chartH - 5} fontSize={10} fill={mutedText}>
                 {fmtTime(activeSeries.times[0])}
               </text>
-              <text x={xScale(obsLen - 1)} y={chartH - 5} textAnchor="middle" fontSize={10} fill={mutedText}>
-                Now
-              </text>
               {analysis.forecast.length > 0 && (
                 <text x={pad.left + plotW} y={chartH - 5} textAnchor="end" fontSize={10} fill={mutedText}>
                   {fmtTime(analysis.forecast[analysis.forecast.length - 1].time)}
@@ -722,16 +721,16 @@ export const ForecastPanel: React.FC<Props> = ({ options, data, width, height })
               <g transform={`translate(${pad.left + 8}, ${pad.top + 2})`}>
                 <rect x={0} y={2} width={10} height={3} fill={palette.observed} />
                 <text x={14} y={7} fontSize={10} fill={mutedText}>
-                  Observed ({activeSeries.activeField})
+                  Observed
                 </text>
-                <rect x={108} y={2} width={10} height={3} fill={palette.esn} />
-                <text x={122} y={7} fontSize={10} fill={mutedText}>
+                <rect x={76} y={2} width={10} height={3} fill={palette.esn} />
+                <text x={90} y={7} fontSize={10} fill={mutedText}>
                   ESN Forecast
                 </text>
                 {opts.showArBaseline && !isCompact && (
                   <>
-                    <line x1={204} y1={3.5} x2={216} y2={3.5} stroke={palette.ar} strokeWidth={1.6} strokeDasharray="4 2" />
-                    <text x={220} y={7} fontSize={10} fill={mutedText}>
+                    <line x1={170} y1={3.5} x2={182} y2={3.5} stroke={palette.ar} strokeWidth={1.6} strokeDasharray="4 2" />
+                    <text x={186} y={7} fontSize={10} fill={mutedText}>
                       AR(6) Baseline
                     </text>
                   </>
@@ -814,54 +813,70 @@ export const ForecastPanel: React.FC<Props> = ({ options, data, width, height })
         style={{
           height: footerH,
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: 8,
+          flexDirection: 'column',
+          justifyContent: 'center',
+          gap: 2,
           borderTop: `1px solid ${borderCol}`,
-          paddingTop: 4,
-          fontSize: 11,
+          paddingTop: 3,
+          fontSize: 10.5,
           flexShrink: 0,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: isCompact ? 8 : 14, flexWrap: 'wrap' }}>
-          <span>
-            <span style={{ color: mutedText }}>ESN RMSE: </span>
-            <strong>{analysis.ready ? fmtNum(analysis.metrics.esnRmse, 3) : '—'}</strong>
-            {analysis.ready && !isCompact && (
-              <span style={{ color: analysis.metrics.skillVsNaive >= 0 ? '#73BF69' : palette.drift, marginLeft: 4 }}>
-                ({analysis.metrics.skillVsNaive >= 0 ? '+' : ''}
-                {Math.round(analysis.metrics.skillVsNaive * 100)}% vs Naive)
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 8,
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: isMedium ? 8 : 12 }}>
+            <span>
+              <span style={{ color: mutedText }}>ESN RMSE: </span>
+              <strong>{analysis.ready ? fmtNum(analysis.metrics.esnRmse, 3) : '—'}</strong>
+              {analysis.ready && !isMedium && (
+                <span style={{ color: analysis.metrics.skillVsNaive >= 0 ? '#73BF69' : palette.drift, marginLeft: 4 }}>
+                  ({analysis.metrics.skillVsNaive >= 0 ? '+' : ''}
+                  {Math.round(analysis.metrics.skillVsNaive * 100)}% vs Naive)
+                </span>
+              )}
+            </span>
+            {!isCompact && (
+              <span>
+                <span style={{ color: mutedText }}>AR(6): </span>
+                <strong>{analysis.ready ? fmtNum(analysis.metrics.arRmse, 3) : '—'}</strong>
               </span>
             )}
-          </span>
-          {!isCompact && (
             <span>
-              <span style={{ color: mutedText }}>AR(6) RMSE: </span>
-              <strong>{analysis.ready ? fmtNum(analysis.metrics.arRmse, 3) : '—'}</strong>
+              <span style={{ color: mutedText }}>Cov: </span>
+              <strong>
+                {analysis.ready
+                  ? `${Math.round(analysis.metrics.conformalCoverage * 100)}%/${Math.round(opts.conformalConfidence * 100)}%`
+                  : '—'}
+              </strong>
             </span>
+            <span>
+              <span style={{ color: mutedText }}>VPT: </span>
+              <strong>{analysis.ready ? `${analysis.metrics.vptSteps}` : '—'}</strong>
+            </span>
+            <span>
+              <span style={{ color: mutedText }}>Drift: </span>
+              <strong style={{ color: driftEvents.length > 0 ? palette.drift : undefined }}>{driftEvents.length}</strong>
+            </span>
+          </div>
+          {!isMedium && (
+            <div style={{ fontSize: 10.5, fontWeight: 600, color: theme.colors.text.secondary, flexShrink: 0 }}>
+              {opts.authorCredit}
+            </div>
           )}
-          <span>
-            <span style={{ color: mutedText }}>Conformal: </span>
-            <strong>
-              {analysis.ready
-                ? `${Math.round(analysis.metrics.conformalCoverage * 100)}% / ${Math.round(opts.conformalConfidence * 100)}%`
-                : '—'}
-            </strong>
-          </span>
-          <span>
-            <span style={{ color: mutedText }}>VPT: </span>
-            <strong>{analysis.ready ? `${analysis.metrics.vptSteps} steps` : '—'}</strong>
-          </span>
-          <span>
-            <span style={{ color: mutedText }}>Drift: </span>
-            <strong style={{ color: driftEvents.length > 0 ? palette.drift : undefined }}>{driftEvents.length}</strong>
-          </span>
         </div>
-
-        <div style={{ fontSize: 11, fontWeight: 600, color: theme.colors.text.secondary }}>
-          {opts.authorCredit}
-        </div>
+        {isMedium && (
+          <div style={{ fontSize: 10.5, fontWeight: 600, color: theme.colors.text.secondary, textAlign: 'right' }}>
+            {opts.authorCredit}
+          </div>
+        )}
       </div>
     </div>
   );

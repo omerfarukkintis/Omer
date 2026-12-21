@@ -70,9 +70,9 @@ export const PhasePanel: React.FC<Props> = ({ options, data, width, height }) =>
     [data.series, activeMode, opts.manualLag, opts.trailPoints]
   );
 
-  const isCompact = width < 400 || height < 280;
+  const isCompact = width < 310 || height < 240;
   const headerH = 34;
-  const footerH = isCompact ? 38 : 42;
+  const footerH = 42;
   const canvasW = Math.max(140, width - 16);
   const canvasH = Math.max(100, height - headerH - footerH - 12);
 
@@ -312,18 +312,18 @@ export const PhasePanel: React.FC<Props> = ({ options, data, width, height }) =>
             aria-label="Embedding mode"
             value={activeMode}
             onChange={(e) => setModeOverride(e.target.value as EmbeddingMode)}
-            style={btnStyle}
+            style={{ ...btnStyle, width: 'auto', maxWidth: 88 }}
           >
             <option value="auto">Auto</option>
-            <option value="direct3d">3D (x,y,z)</option>
-            <option value="takens">Takens Delay</option>
+            <option value="direct3d">3D</option>
+            <option value="takens">Takens</option>
           </select>
-          {!isCompact && (
+          {width >= 430 && (
             <select
               aria-label="Color mapping"
               value={activeColor}
               onChange={(e) => setColorOverride(e.target.value as ColorByMode)}
-              style={btnStyle}
+              style={{ ...btnStyle, width: 'auto', maxWidth: 88 }}
             >
               <option value="speed">Speed</option>
               <option value="time">Time</option>

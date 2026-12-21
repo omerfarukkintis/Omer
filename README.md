@@ -1,7 +1,8 @@
 # ChaosLab — Dynamical Systems & Reservoir AI for Grafana
 
 MIS 233.01 Advanced Web Development Final Project, Bogazici University (Fall 2026)  
-Author: **Ömer Faruk Kıntış** (Student ID: `2020502186`)
+Author: **Ömer Faruk Kıntış** (Student ID: `2020502186`)  
+Repository: <https://github.com/omerfarukkintis/Omer>
 
 ChaosLab is a suite of three Grafana plugins and a local simulation server for studying nonlinear dynamical systems inside Grafana. A custom data source streams chaotic ODEs and maps over WebSockets (and serves batch trajectories and bifurcation sweeps over REST), while two custom panels run client-side reservoir computing, split-conformal uncertainty estimation, residual drift detection, and 3D phase-space reconstruction directly on the DataFrames Grafana provides.
 
@@ -43,6 +44,8 @@ docker compose up
 Then open `http://localhost:3000/d/chaoslab-main`.
 
 ## Dashboard overview
+
+![ChaosLab Grafana Dashboard](docs/screenshots/chaoslab-dashboard.png)
 
 The provisioned dashboard (`ChaosLab — Dynamical Systems & Reservoir AI`) demonstrates four views controlled by the `$system` and `$param` template variables:
 
@@ -121,7 +124,7 @@ Per the assignment guidelines, the table below lists the rubric items implemente
 | WebSocket | 5 | Done | Native WebSocket streaming (`ws://127.0.0.1:4100/ws`) via RxJS `Observable` + Grafana `CircularDataFrame` |
 | Good code | 1–3 | Done | Strict TypeScript, clean separation of math/AI modules and React views, zero typecheck or ESLint errors |
 | Test | 1 | Done | 20 unit tests across server, data source, and both panel plugins + reproducible benchmark script |
-| GitHub | 1 | Ready | Clean git history ready to push to a public GitHub repository |
+| GitHub | 1 | Done | Public repository: <https://github.com/omerfarukkintis/Omer> |
 | YouTube | 1 | Ready | Add your recorded 1–2 minute YouTube demo link here before final submission |
 | Superset | 5 | N/A | Project follows the Grafana track |
 

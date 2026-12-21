@@ -1,0 +1,10 @@
+node_modules/
+dist/
+plugins/
+.grafana-dl/
+grafana/data/
+grafana/logs/
+coverage/
+.DS_Store
+*.log
+.eslintcache

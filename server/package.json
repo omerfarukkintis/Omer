@@ -1,0 +1,13 @@
+{
+  "name": "chaoslab-math-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node math-server.mjs",
+    "test": "node --test systems.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

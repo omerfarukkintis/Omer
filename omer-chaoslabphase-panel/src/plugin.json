@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "ChaosLab — Phase Space & Lyapunov",
+  "id": "omer-chaoslabphase-panel",
+  "info": {
+    "keywords": ["panel", "phase-space", "takens", "lyapunov", "chaos", "3d"],
+    "description": "Interactive 3D phase portrait, Takens delay-coordinate embedding, and Rosenstein largest Lyapunov exponent estimator.",
+    "author": {
+      "name": "Omer Kintis"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}
